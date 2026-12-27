@@ -1,0 +1,29 @@
+[Unit]
+Description=Xray Service (Xray-Lite)
+Documentation=https://xtls.github.io/
+After=network.target nss-lookup.target
+ConditionPathExists=/usr/local/etc/xray/config.json
+
+[Service]
+User=xray
+Group=xray
+ExecStart=/usr/local/bin/xray run -config /usr/local/etc/xray/config.json
+Restart=on-failure
+RestartSec=3
+RestartPreventExitStatus=23
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+UMask=0077
+LimitNOFILE=1048576
+LimitCORE=0
+MemoryAccounting=yes
+
+[Install]
+WantedBy=multi-user.target
